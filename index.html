@@ -1,0 +1,2348 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Brutal Burger</title>
+
+    
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+   
+
+    <style>
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 110px;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            color: #33261d;
+            overflow-x: hidden;
+
+            background:
+                linear-gradient(
+                    rgba(255, 248, 229, 0.93),
+                    rgba(255, 240, 190, 0.93)
+                );
+        }
+
+        
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 150px;
+            height: 100vh;
+            z-index: -1;
+
+            background:
+                radial-gradient(
+                    ellipse at 25px 60px,
+                    #d71920 0 25px,
+                    transparent 27px
+                ),
+                radial-gradient(
+                    ellipse at 80px 140px,
+                    #d71920 0 42px,
+                    transparent 44px
+                ),
+                radial-gradient(
+                    ellipse at 35px 250px,
+                    #d71920 0 30px,
+                    transparent 32px
+                ),
+                radial-gradient(
+                    ellipse at 85px 380px,
+                    #d71920 0 45px,
+                    transparent 47px
+                ),
+                radial-gradient(
+                    ellipse at 35px 520px,
+                    #d71920 0 32px,
+                    transparent 34px
+                ),
+                radial-gradient(
+                    ellipse at 85px 680px,
+                    #d71920 0 46px,
+                    transparent 48px
+                );
+
+            opacity: 0.9;
+        }
+
+        
+
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 150px;
+            height: 100vh;
+            z-index: -1;
+
+            background:
+                radial-gradient(
+                    ellipse at 120px 60px,
+                    #f5b400 0 27px,
+                    transparent 29px
+                ),
+                radial-gradient(
+                    ellipse at 65px 155px,
+                    #f5b400 0 44px,
+                    transparent 46px
+                ),
+                radial-gradient(
+                    ellipse at 120px 275px,
+                    #f5b400 0 32px,
+                    transparent 34px
+                ),
+                radial-gradient(
+                    ellipse at 65px 400px,
+                    #f5b400 0 46px,
+                    transparent 48px
+                ),
+                radial-gradient(
+                    ellipse at 120px 545px,
+                    #f5b400 0 31px,
+                    transparent 33px
+                ),
+                radial-gradient(
+                    ellipse at 65px 690px,
+                    #f5b400 0 44px,
+                    transparent 46px
+                );
+
+            opacity: 0.9;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.96);
+            border-bottom: 4px solid #f5b400;
+            box-shadow: 0 5px 18px rgba(82, 45, 20, 0.16);
+        }
+
+        .navbar-brand {
+            color: #ad151a !important;
+            font-weight: 800;
+        }
+
+        .logo-navbar {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+        }
+
+        .nav-link {
+            color: #472b00 !important;
+            font-weight: 700;
+            background: linear-gradient(
+                135deg,
+                #f5b400,
+                #ffd047
+            );
+            border-radius: 12px;
+            padding: 10px 18px !important;
+            margin: 4px;
+            transition: 0.25s;
+        }
+
+        .nav-link:hover {
+            color: white !important;
+            background: linear-gradient(
+                135deg,
+                #d71920,
+                #ef4449
+            );
+            transform: translateY(-2px);
+        }
+
+        .contador-carrito {
+            background: #d71920;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 7px;
+            font-size: 12px;
+        }
+
+        .seccion {
+            min-height: 100vh;
+            padding-top: 120px;
+            padding-bottom: 80px;
+            scroll-margin-top: 95px;
+        }
+
+        .titulo-seccion {
+            color: #a8171c;
+            font-size: 38px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .hero {
+            background: rgba(255, 255, 255, 0.95);
+            border: 5px solid white;
+            border-radius: 35px;
+            padding: 50px;
+            box-shadow: 0 18px 45px rgba(98, 52, 13, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 140px;
+            top: -55px;
+            left: -30px;
+            background: #d71920;
+            border-radius: 50%;
+            opacity: 0.12;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 350px;
+            height: 150px;
+            right: -50px;
+            bottom: -70px;
+            background: #f5b400;
+            border-radius: 50%;
+            opacity: 0.18;
+        }
+
+        .hero-contenido {
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo-principal {
+            max-width: 280px;
+            width: 100%;
+            filter: drop-shadow(
+                0 12px 15px rgba(0, 0, 0, 0.18)
+            );
+        }
+
+        .hero h1 {
+            color: #7e1115;
+            font-size: 42px;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 18px;
+        }
+
+        .btn-brutal {
+            background: linear-gradient(
+                135deg,
+                #d71920,
+                #ef4449
+            );
+            color: white;
+            border: none;
+            border-radius: 15px;
+            padding: 14px 28px;
+            font-weight: 700;
+            box-shadow: 0 7px 0 #991015;
+            transition: 0.25s;
+        }
+
+        .btn-brutal:hover {
+            background: linear-gradient(
+                135deg,
+                #f5b400,
+                #ffd43b
+            );
+            color: #472b00;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 0 #b98000;
+        }
+
+        .btn-mostaza {
+            background: linear-gradient(
+                135deg,
+                #f5b400,
+                #ffd43b
+            );
+            color: #472b00;
+            border: none;
+            border-radius: 14px;
+            padding: 12px 24px;
+            font-weight: 700;
+            transition: 0.25s;
+        }
+
+        .btn-mostaza:hover {
+            background: #d71920;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .carousel {
+            background: rgba(255, 255, 255, 0.93);
+            border: 3px solid #ffd35a;
+            border-radius: 22px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 10px 25px rgba(76, 47, 20, 0.13);
+        }
+
+        .carousel-item {
+            min-height: 140px;
+            text-align: center;
+            padding: 25px 60px;
+        }
+
+        .carousel-item h2 {
+            color: #a8171c;
+            font-weight: 800;
+        }
+
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            background-color: #d71920;
+            border-radius: 50%;
+            padding: 20px;
+        }
+
+        .producto-card {
+            border: 3px solid #ffd35a;
+            border-radius: 25px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.97);
+            box-shadow: 0 12px 28px rgba(88, 50, 15, 0.15);
+            transition: 0.3s;
+            height: 100%;
+        }
+
+        .producto-card:hover {
+            transform: translateY(-8px);
+            border-color: #d71920;
+            box-shadow: 0 18px 35px rgba(100, 50, 10, 0.23);
+        }
+
+        .producto-card img {
+            width: 100%;
+            height: 230px;
+            object-fit: contain;
+            padding: 15px;
+        }
+
+        .producto-card .card-title {
+            color: #a8171c;
+            font-weight: 800;
+        }
+
+        .precio {
+            color: #d71920;
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .caja-blanca {
+            background: rgba(255, 255, 255, 0.97);
+            border: 3px solid #ffd35a;
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow: 0 10px 25px rgba(75, 45, 15, 0.12);
+        }
+
+        .opcion-grande {
+            min-height: 130px;
+            font-size: 20px;
+        }
+
+        .producto-pedido {
+            background: white;
+            border: 3px solid #ffd35a;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 18px;
+            box-shadow: 0 8px 20px rgba(80, 45, 15, 0.1);
+        }
+
+        .producto-pedido h3 {
+            color: #a8171c;
+            font-weight: 800;
+        }
+
+        .numero-producto {
+            background: #ffe09a;
+            border-radius: 10px;
+            padding: 5px 12px;
+            font-size: 13px;
+        }
+
+        .total {
+            color: #a8171c;
+            font-size: 32px;
+            font-weight: 800;
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .form-control,
+        .form-select {
+            border: 2px solid #e8cf88;
+            border-radius: 12px;
+            padding: 13px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #d71920;
+            box-shadow: 0 0 0 0.2rem rgba(215, 25, 32, 0.15);
+        }
+
+        .foto-perfil {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #f5b400;
+        }
+
+        footer {
+            background: #821216;
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        @media screen and (max-width: 768px) {
+
+            body::before,
+            body::after {
+                opacity: 0.25;
+                width: 80px;
+            }
+
+            .hero {
+                padding: 30px 20px;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .logo-principal {
+                max-width: 200px;
+                margin-bottom: 25px;
+            }
+
+            .carousel-item {
+                padding: 25px 35px;
+            }
+
+            .titulo-seccion {
+                font-size: 30px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    
+
+    <nav class="navbar navbar-expand-lg fixed-top">
+
+        <div class="container">
+
+            <a
+                class="navbar-brand d-flex align-items-center gap-2"
+                href="#inicio"
+            >
+
+                <img
+                    src="logo.png"
+                    class="logo-navbar"
+                    alt="Logo Brutal Burger"
+                >
+
+                Brutal Burger
+
+            </a>
+
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menuNavegacion"
+            >
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div
+                class="collapse navbar-collapse"
+                id="menuNavegacion"
+            >
+
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="#inicio">
+                            Inicio
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="#menu">
+                            Menú
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="#carrito">
+
+                            Carrito
+
+                            <span
+                                id="cantidadCarrito"
+                                class="contador-carrito"
+                            >
+                                0
+                            </span>
+
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="#pago">
+                            Pago
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="#perfil">
+                            Perfil
+                        </a>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    
+
+    <section id="inicio" class="seccion">
+
+        <div class="container">
+
+            <div class="hero">
+
+                <div
+                    class="row align-items-center hero-contenido"
+                >
+
+                    <div
+                        class="col-lg-5 text-center mb-4 mb-lg-0"
+                    >
+
+                        <img
+                            src="logo.png"
+                            class="logo-principal"
+                            alt="Logo de Brutal Burger"
+                        >
+
+                    </div>
+
+                    <div class="col-lg-7">
+
+                        <h1>
+                            Las mejores hamburguesas de masa madre de toda Guatemala
+                        </h1>
+
+                        <p class="my-4">
+                            Ingredientes frescos todos los días.
+                        </p>
+
+                        <a
+                            href="#menu"
+                            class="btn btn-brutal btn-lg"
+                        >
+                            Pedir ahora
+                        </a>
+
+                       
+
+                        <div
+                            id="carruselPromociones"
+                            class="carousel slide"
+                            data-bs-ride="carousel"
+                        >
+
+                            <div class="carousel-indicators">
+
+                                <button
+                                    type="button"
+                                    data-bs-target="#carruselPromociones"
+                                    data-bs-slide-to="0"
+                                    class="active"
+                                ></button>
+
+                                <button
+                                    type="button"
+                                    data-bs-target="#carruselPromociones"
+                                    data-bs-slide-to="1"
+                                ></button>
+
+                                <button
+                                    type="button"
+                                    data-bs-target="#carruselPromociones"
+                                    data-bs-slide-to="2"
+                                ></button>
+
+                            </div>
+
+                            <div class="carousel-inner">
+
+                                <div class="carousel-item active">
+
+                                    <h2>🍔 Martes de 2x1</h2>
+
+                                    <p>
+                                        Compra una hamburguesa y recibe otra completamente gratis.
+                                    </p>
+
+                                </div>
+
+                                <div class="carousel-item">
+
+                                    <h2>🥤 Refresco gratis</h2>
+
+                                    <p>
+                                        Recibe un refresco gratis en compras mayores a Q100.
+                                    </p>
+
+                                </div>
+
+                                <div class="carousel-item">
+
+                                    <h2>🍟 Papas por Q10</h2>
+
+                                    <p>
+                                        Agrega papas grandes a tu pedido por solo Q10.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <button
+                                class="carousel-control-prev"
+                                type="button"
+                                data-bs-target="#carruselPromociones"
+                                data-bs-slide="prev"
+                            >
+
+                                <span
+                                    class="carousel-control-prev-icon"
+                                ></span>
+
+                            </button>
+
+                            <button
+                                class="carousel-control-next"
+                                type="button"
+                                data-bs-target="#carruselPromociones"
+                                data-bs-slide="next"
+                            >
+
+                                <span
+                                    class="carousel-control-next-icon"
+                                ></span>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    
+
+    <section id="menu" class="seccion">
+
+        <div class="container">
+
+            <h2 class="titulo-seccion">
+                Nuestro Menú
+            </h2>
+
+            <div class="row g-4">
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="card producto-card">
+
+                        <img
+                            src="1.png"
+                            class="card-img-top"
+                            alt="The Muscle Builder Smash"
+                        >
+
+                        <div
+                            class="card-body text-center d-flex flex-column"
+                        >
+
+                            <h3 class="card-title">
+                                The Muscle Builder Smash
+                            </h3>
+
+                            <p class="card-text">
+                                Carne smash, queso, tocino, cebolla caramelizada y salsa especial.
+                            </p>
+
+                            <p class="precio mt-auto">
+                                Q28
+                            </p>
+
+                            <button
+                                class="btn btn-mostaza"
+                                onclick="seleccionarHamburguesa(
+                                    'The Muscle Builder Smash',
+                                    28
+                                )"
+                            >
+                                Seleccionar
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="card producto-card">
+
+                        <img
+                            src="2.png"
+                            class="card-img-top"
+                            alt="The Clean and Spicy Chicken"
+                        >
+
+                        <div
+                            class="card-body text-center d-flex flex-column"
+                        >
+
+                            <h3 class="card-title">
+                                The Clean and Spicy Chicken
+                            </h3>
+
+                            <p class="card-text">
+                                Pollo crujiente, vegetales frescos y salsa picante.
+                            </p>
+
+                            <p class="precio mt-auto">
+                                Q38
+                            </p>
+
+                            <button
+                                class="btn btn-mostaza"
+                                onclick="seleccionarHamburguesa(
+                                    'The Clean and Spicy Chicken',
+                                    38
+                                )"
+                            >
+                                Seleccionar
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="card producto-card">
+
+                        <img
+                            src="3.png"
+                            class="card-img-top"
+                            alt="The Keto Smash"
+                        >
+
+                        <div
+                            class="card-body text-center d-flex flex-column"
+                        >
+
+                            <h3 class="card-title">
+                                The Keto Smash
+                            </h3>
+
+                            <p class="card-text">
+                                Carne smash, queso, aguacate y vegetales frescos.
+                            </p>
+
+                            <p class="precio mt-auto">
+                                Q45
+                            </p>
+
+                            <button
+                                class="btn btn-mostaza"
+                                onclick="seleccionarHamburguesa(
+                                    'The Keto Smash',
+                                    45
+                                )"
+                            >
+                                Seleccionar
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    
+
+    <section id="tipo" class="seccion">
+
+        <div class="container">
+
+            <h2 class="titulo-seccion">
+                ¿Cómo deseas tu pedido?
+            </h2>
+
+            <div class="row g-4 justify-content-center">
+
+                <div class="col-md-5">
+
+                    <button
+                        class="btn btn-mostaza opcion-grande w-100"
+                        onclick="tipoNormal()"
+                    >
+                        Solo hamburguesa
+                    </button>
+
+                </div>
+
+                <div class="col-md-5">
+
+                    <button
+                        class="btn btn-brutal opcion-grande w-100"
+                        onclick="tipoCombo()"
+                    >
+                        Combo + Q20
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    
+
+    <section id="acompanamiento" class="seccion">
+
+        <div class="container">
+
+            <h2 class="titulo-seccion">
+                Escoge tu acompañamiento
+            </h2>
+
+            <div class="row g-4 justify-content-center">
+
+                <div class="col-md-5">
+
+                    <div class="card producto-card">
+
+                        <img
+                            src="4.png"
+                            alt="Papas fritas"
+                        >
+
+                        <div class="card-body text-center">
+
+                            <h3 class="card-title">
+                                Papas Fritas
+                            </h3>
+
+                            <button
+                                class="btn btn-mostaza"
+                                onclick="seleccionarAcompanamiento(
+                                    'Papas Fritas'
+                                )"
+                            >
+                                Elegir
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-5">
+
+                    <div class="card producto-card">
+
+                        <img
+                            src="5.png"
+                            alt="Camote frito"
+                        >
+
+                        <div class="card-body text-center">
+
+                            <h3 class="card-title">
+                                Camote Frito
+                            </h3>
+
+                            <button
+                                class="btn btn-mostaza"
+                                onclick="seleccionarAcompanamiento(
+                                    'Camote Frito'
+                                )"
+                            >
+                                Elegir
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    
+
+    <section id="bebidas" class="seccion">
+
+        <div class="container">
+
+            <h2 class="titulo-seccion">
+                Selecciona tu bebida
+            </h2>
+
+            <div class="row g-4">
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="card producto-card">
+
+                        <img src="6.png" alt="Coca-Cola">
+
+                        <div class="card-body text-center">
+
+                            <h3 class="card-title">
+                                Coca-Cola
+                            </h3>
+
+                            <button
+                                class="btn btn-mostaza"
+                                onclick="seleccionarBebida(
+                                    'Coca-Cola'
+                                )"
+                            >
+                                Elegir
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="card producto-card">
+
+                        <img src="7.png" alt="Sprite">
+
+                        <div class="card-body text-center">
+
+                            <h3 class="card-title">
+                                Sprite
+                            </h3>
+
+                            <button
+                                class="btn btn-mostaza"
+                                onclick="seleccionarBebida(
+                                    'Sprite'
+                                )"
+                            >
+                                Elegir
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="card producto-card">
+
+                        <img src="8.png" alt="Limonada">
+
+                        <div class="card-body text-center">
+
+                            <h3 class="card-title">
+                                Limonada
+                            </h3>
+
+                            <button
+                                class="btn btn-mostaza"
+                                onclick="seleccionarBebida(
+                                    'Limonada'
+                                )"
+                            >
+                                Elegir
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="card producto-card">
+
+                        <img src="9.png" alt="Horchata">
+
+                        <div class="card-body text-center">
+
+                            <h3 class="card-title">
+                                Horchata
+                            </h3>
+
+                            <button
+                                class="btn btn-mostaza"
+                                onclick="seleccionarBebida(
+                                    'Horchata'
+                                )"
+                            >
+                                Elegir
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="card producto-card">
+
+                        <img src="10.png" alt="Agua pura">
+
+                        <div class="card-body text-center">
+
+                            <h3 class="card-title">
+                                Agua Pura
+                            </h3>
+
+                            <button
+                                class="btn btn-mostaza"
+                                onclick="seleccionarBebida(
+                                    'Agua Pura'
+                                )"
+                            >
+                                Elegir
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="card producto-card">
+
+                        <img src="11.png" alt="Café">
+
+                        <div class="card-body text-center">
+
+                            <h3 class="card-title">
+                                Café
+                            </h3>
+
+                            <button
+                                class="btn btn-mostaza"
+                                onclick="seleccionarBebida(
+                                    'Café'
+                                )"
+                            >
+                                Elegir
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    
+
+    <section id="carrito" class="seccion">
+
+        <div class="container">
+
+            <h2 class="titulo-seccion">
+                Mi Pedido
+            </h2>
+
+            <div
+                id="pedido"
+                class="mx-auto"
+                style="max-width: 900px;"
+            ></div>
+
+            <h3 id="total" class="total">
+                Total: Q0
+            </h3>
+
+            <div
+                class="d-flex justify-content-center flex-wrap gap-3"
+            >
+
+                <a
+                    href="#menu"
+                    class="btn btn-mostaza"
+                >
+                    Agregar otro producto
+                </a>
+
+                <button
+                    class="btn btn-danger"
+                    onclick="vaciarCarrito()"
+                >
+                    Vaciar carrito
+                </button>
+
+                <button
+                    class="btn btn-brutal"
+                    onclick="irAPago()"
+                >
+                    Finalizar pedido
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    
+
+    <section id="pago" class="seccion">
+
+        <div class="container">
+
+            <div class="caja-blanca mx-auto" style="max-width: 850px;">
+
+                <h2 class="titulo-seccion">
+                    Finalizar Compra
+                </h2>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+
+                        <label
+                            for="nombrePago"
+                            class="form-label"
+                        >
+                            Nombre completo
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nombrePago"
+                            class="form-control"
+                        >
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label
+                            for="telefonoPago"
+                            class="form-label"
+                        >
+                            Teléfono
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="telefonoPago"
+                            class="form-control"
+                        >
+
+                    </div>
+
+                    <div class="col-12">
+
+                        <label
+                            for="direccionPago"
+                            class="form-label"
+                        >
+                            Dirección
+                        </label>
+
+                        <input
+                            type="text"
+                            id="direccionPago"
+                            class="form-control"
+                        >
+
+                    </div>
+
+                    <div class="col-12">
+
+                        <label
+                            for="metodoPago"
+                            class="form-label"
+                        >
+                            Método de pago
+                        </label>
+
+                        <select
+                            id="metodoPago"
+                            class="form-select"
+                            onchange="mostrarDatosTarjeta()"
+                        >
+
+                            <option value="">
+                                Selecciona una opción
+                            </option>
+
+                            <option value="Tarjeta">
+                                Tarjeta
+                            </option>
+
+                            <option value="Efectivo">
+                                Efectivo contra entrega
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div
+                        id="datosTarjeta"
+                        class="col-12"
+                        style="display: none;"
+                    >
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+
+                                <input
+                                    type="text"
+                                    id="numeroTarjeta"
+                                    class="form-control"
+                                    placeholder="Número de tarjeta"
+                                >
+
+                            </div>
+
+                            <div class="col-md-3">
+
+                                <input
+                                    type="text"
+                                    id="fechaTarjeta"
+                                    class="form-control"
+                                    placeholder="MM/AA"
+                                >
+
+                            </div>
+
+                            <div class="col-md-3">
+
+                                <input
+                                    type="password"
+                                    id="cvvTarjeta"
+                                    class="form-control"
+                                    placeholder="CVV"
+                                >
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-12">
+
+                        <button
+                            class="btn btn-brutal w-100 mt-3"
+                            onclick="realizarPago()"
+                        >
+                            Pagar ahora
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    
+
+    <section id="perfil" class="seccion">
+
+        <div class="container">
+
+            <div class="caja-blanca mx-auto" style="max-width: 900px;">
+
+                <h2 class="titulo-seccion">
+                    Crear mi perfil
+                </h2>
+
+                <div class="text-center mb-4">
+
+                    <img
+                        id="imagenPerfil"
+                        src="perfil.png"
+                        class="foto-perfil"
+                        alt="Foto de perfil"
+                    >
+
+                    <div class="mt-3">
+
+                        <input
+                            type="file"
+                            id="fotoUsuario"
+                            class="form-control mx-auto"
+                            style="max-width: 350px;"
+                            accept="image/*"
+                            onchange="cambiarFotoPerfil(event)"
+                        >
+
+                    </div>
+
+                </div>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+
+                        <label
+                            for="nombrePerfil"
+                            class="form-label"
+                        >
+                            Nombre completo
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nombrePerfil"
+                            class="form-control"
+                        >
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label
+                            for="usuarioPerfil"
+                            class="form-label"
+                        >
+                            Nombre de usuario
+                        </label>
+
+                        <input
+                            type="text"
+                            id="usuarioPerfil"
+                            class="form-control"
+                        >
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label
+                            for="correoPerfil"
+                            class="form-label"
+                        >
+                            Correo electrónico
+                        </label>
+
+                        <input
+                            type="email"
+                            id="correoPerfil"
+                            class="form-control"
+                        >
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label
+                            for="telefonoPerfil"
+                            class="form-label"
+                        >
+                            Teléfono
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="telefonoPerfil"
+                            class="form-control"
+                        >
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label
+                            for="fechaNacimiento"
+                            class="form-label"
+                        >
+                            Fecha de nacimiento
+                        </label>
+
+                        <input
+                            type="date"
+                            id="fechaNacimiento"
+                            class="form-control"
+                        >
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label
+                            for="generoPerfil"
+                            class="form-label"
+                        >
+                            Género
+                        </label>
+
+                        <select
+                            id="generoPerfil"
+                            class="form-select"
+                        >
+
+                            <option value="">
+                                Selecciona una opción
+                            </option>
+
+                            <option value="Masculino">
+                                Masculino
+                            </option>
+
+                            <option value="Femenino">
+                                Femenino
+                            </option>
+
+                            <option value="Otro">
+                                Otro
+                            </option>
+
+                            <option value="Prefiero no decirlo">
+                                Prefiero no decirlo
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-12">
+
+                        <label
+                            for="direccionPerfil"
+                            class="form-label"
+                        >
+                            Dirección
+                        </label>
+
+                        <input
+                            type="text"
+                            id="direccionPerfil"
+                            class="form-control"
+                        >
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label
+                            for="contrasenaPerfil"
+                            class="form-label"
+                        >
+                            Contraseña
+                        </label>
+
+                        <input
+                            type="password"
+                            id="contrasenaPerfil"
+                            class="form-control"
+                        >
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label
+                            for="confirmarContrasena"
+                            class="form-label"
+                        >
+                            Confirmar contraseña
+                        </label>
+
+                        <input
+                            type="password"
+                            id="confirmarContrasena"
+                            class="form-control"
+                        >
+
+                    </div>
+
+                    <div class="col-12">
+
+                        <button
+                            class="btn btn-brutal w-100 mt-3"
+                            onclick="guardarPerfil()"
+                        >
+                            Guardar perfil
+                        </button>
+
+                    </div>
+
+                    <div class="col-12">
+
+                        <p
+                            id="mensajePerfil"
+                            class="text-center fw-bold"
+                        ></p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+
+        <h4>Brutal Burger</h4>
+
+        <p class="mb-0">
+            Pequeños ingredientes, sabores brutales.
+        </p>
+
+    </footer>
+
+    
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    ></script>
+
+    
+
+    <script>
+
+        let carrito = [];
+
+        let productoActual = null;
+
+        function irASeccion(id) {
+
+            document
+                .getElementById(id)
+                .scrollIntoView({
+                    behavior: "smooth"
+                });
+
+        }
+
+        function seleccionarHamburguesa(
+            nombre,
+            precio
+        ) {
+
+            productoActual = {
+                nombre: nombre,
+                precio: precio,
+                tipo: "",
+                acompanamiento: "",
+                bebida: ""
+            };
+
+            irASeccion("tipo");
+
+        }
+
+        function tipoNormal() {
+
+            if (!productoActual) {
+
+                alert(
+                    "Primero selecciona una hamburguesa."
+                );
+
+                irASeccion("menu");
+
+                return;
+
+            }
+
+            productoActual.tipo =
+                "Solo hamburguesa";
+
+            agregarProducto();
+
+        }
+
+        function tipoCombo() {
+
+            if (!productoActual) {
+
+                alert(
+                    "Primero selecciona una hamburguesa."
+                );
+
+                irASeccion("menu");
+
+                return;
+
+            }
+
+            productoActual.tipo = "Combo";
+
+            productoActual.precio =
+                productoActual.precio + 20;
+
+            irASeccion("acompanamiento");
+
+        }
+
+        function seleccionarAcompanamiento(
+            acompanamiento
+        ) {
+
+            if (!productoActual) {
+
+                alert(
+                    "Primero selecciona una hamburguesa."
+                );
+
+                irASeccion("menu");
+
+                return;
+
+            }
+
+            productoActual.acompanamiento =
+                acompanamiento;
+
+            irASeccion("bebidas");
+
+        }
+
+        function seleccionarBebida(bebida) {
+
+            if (!productoActual) {
+
+                alert(
+                    "Primero selecciona una hamburguesa."
+                );
+
+                irASeccion("menu");
+
+                return;
+
+            }
+
+            productoActual.bebida = bebida;
+
+            agregarProducto();
+
+        }
+
+        function agregarProducto() {
+
+            productoActual.id =
+                Date.now() +
+                Math.floor(
+                    Math.random() * 1000
+                );
+
+            carrito.push(productoActual);
+
+            productoActual = null;
+
+            mostrarCarrito();
+
+            irASeccion("carrito");
+
+        }
+
+        function mostrarCarrito() {
+
+            const pedido =
+                document.getElementById(
+                    "pedido"
+                );
+
+            const totalTexto =
+                document.getElementById(
+                    "total"
+                );
+
+            const cantidad =
+                document.getElementById(
+                    "cantidadCarrito"
+                );
+
+            pedido.innerHTML = "";
+
+            cantidad.textContent =
+                carrito.length;
+
+            if (carrito.length === 0) {
+
+                pedido.innerHTML = `
+
+                    <div class="caja-blanca text-center">
+
+                        <h3>
+                            Tu carrito está vacío
+                        </h3>
+
+                        <p>
+                            Agrega una hamburguesa para comenzar.
+                        </p>
+
+                        <a
+                            href="#menu"
+                            class="btn btn-mostaza"
+                        >
+                            Ver menú
+                        </a>
+
+                    </div>
+
+                `;
+
+                totalTexto.textContent =
+                    "Total: Q0";
+
+                return;
+
+            }
+
+            let total = 0;
+
+            carrito.forEach(
+                function (
+                    producto,
+                    posicion
+                ) {
+
+                    total =
+                        total + producto.precio;
+
+                    const elemento =
+                        document.createElement(
+                            "div"
+                        );
+
+                    elemento.className =
+                        "producto-pedido";
+
+                    elemento.innerHTML = `
+
+                        <div
+                            class="d-flex justify-content-between align-items-center flex-wrap gap-3"
+                        >
+
+                            <div>
+
+                                <span class="numero-producto">
+
+                                    Producto ${posicion + 1}
+
+                                </span>
+
+                                <h3 class="mt-3">
+
+                                    ${producto.nombre}
+
+                                </h3>
+
+                                <p class="mb-1">
+
+                                    <strong>
+                                        Tipo:
+                                    </strong>
+
+                                    ${producto.tipo}
+
+                                </p>
+
+                                ${
+                                    producto.acompanamiento
+                                        ? `
+
+                                            <p class="mb-1">
+
+                                                <strong>
+                                                    Acompañamiento:
+                                                </strong>
+
+                                                ${producto.acompanamiento}
+
+                                            </p>
+
+                                        `
+                                        : ""
+                                }
+
+                                ${
+                                    producto.bebida
+                                        ? `
+
+                                            <p class="mb-1">
+
+                                                <strong>
+                                                    Bebida:
+                                                </strong>
+
+                                                ${producto.bebida}
+
+                                            </p>
+
+                                        `
+                                        : ""
+                                }
+
+                                <p class="precio mb-0">
+
+                                    Q${producto.precio}
+
+                                </p>
+
+                            </div>
+
+                            <button
+                                class="btn btn-danger"
+                                onclick="eliminarProducto(
+                                    ${producto.id}
+                                )"
+                            >
+                                Eliminar
+                            </button>
+
+                        </div>
+
+                    `;
+
+                    pedido.appendChild(
+                        elemento
+                    );
+
+                }
+            );
+
+            totalTexto.textContent =
+                "Total: Q" + total;
+
+        }
+
+        function eliminarProducto(id) {
+
+            carrito = carrito.filter(
+                function (producto) {
+
+                    return producto.id !== id;
+
+                }
+            );
+
+            mostrarCarrito();
+
+        }
+
+        function vaciarCarrito() {
+
+            if (carrito.length === 0) {
+
+                alert(
+                    "El carrito ya está vacío."
+                );
+
+                return;
+
+            }
+
+            if (
+                confirm(
+                    "¿Deseas vaciar todo el carrito?"
+                )
+            ) {
+
+                carrito = [];
+
+                mostrarCarrito();
+
+            }
+
+        }
+
+        function irAPago() {
+
+            if (carrito.length === 0) {
+
+                alert(
+                    "Primero debes agregar productos."
+                );
+
+                irASeccion("menu");
+
+                return;
+
+            }
+
+            cargarDatosPerfilPago();
+
+            irASeccion("pago");
+
+        }
+
+        function mostrarDatosTarjeta() {
+
+            const metodo =
+                document.getElementById(
+                    "metodoPago"
+                ).value;
+
+            const datos =
+                document.getElementById(
+                    "datosTarjeta"
+                );
+
+            if (metodo === "Tarjeta") {
+
+                datos.style.display =
+                    "block";
+
+            } else {
+
+                datos.style.display =
+                    "none";
+
+            }
+
+        }
+
+        function realizarPago() {
+
+            const nombre =
+                document.getElementById(
+                    "nombrePago"
+                ).value.trim();
+
+            const telefono =
+                document.getElementById(
+                    "telefonoPago"
+                ).value.trim();
+
+            const direccion =
+                document.getElementById(
+                    "direccionPago"
+                ).value.trim();
+
+            const metodo =
+                document.getElementById(
+                    "metodoPago"
+                ).value;
+
+            if (
+                nombre === "" ||
+                telefono === "" ||
+                direccion === "" ||
+                metodo === ""
+            ) {
+
+                alert(
+                    "Completa todos los datos."
+                );
+
+                return;
+
+            }
+
+            if (metodo === "Tarjeta") {
+
+                const numero =
+                    document.getElementById(
+                        "numeroTarjeta"
+                    ).value.trim();
+
+                const fecha =
+                    document.getElementById(
+                        "fechaTarjeta"
+                    ).value.trim();
+
+                const cvv =
+                    document.getElementById(
+                        "cvvTarjeta"
+                    ).value.trim();
+
+                if (
+                    numero === "" ||
+                    fecha === "" ||
+                    cvv === ""
+                ) {
+
+                    alert(
+                        "Completa los datos de la tarjeta."
+                    );
+
+                    return;
+
+                }
+
+            }
+
+            alert(
+                "¡Pedido realizado correctamente!"
+            );
+
+            carrito = [];
+
+            mostrarCarrito();
+
+            irASeccion("inicio");
+
+        }
+
+        function guardarPerfil() {
+
+            const nombre =
+                document.getElementById(
+                    "nombrePerfil"
+                ).value.trim();
+
+            const usuario =
+                document.getElementById(
+                    "usuarioPerfil"
+                ).value.trim();
+
+            const correo =
+                document.getElementById(
+                    "correoPerfil"
+                ).value.trim();
+
+            const telefono =
+                document.getElementById(
+                    "telefonoPerfil"
+                ).value.trim();
+
+            const direccion =
+                document.getElementById(
+                    "direccionPerfil"
+                ).value.trim();
+
+            const contrasena =
+                document.getElementById(
+                    "contrasenaPerfil"
+                ).value;
+
+            const confirmar =
+                document.getElementById(
+                    "confirmarContrasena"
+                ).value;
+
+            const mensaje =
+                document.getElementById(
+                    "mensajePerfil"
+                );
+
+            if (
+                nombre === "" ||
+                usuario === "" ||
+                correo === "" ||
+                telefono === "" ||
+                direccion === "" ||
+                contrasena === ""
+            ) {
+
+                mensaje.textContent =
+                    "Completa todos los campos obligatorios.";
+
+                mensaje.className =
+                    "text-center fw-bold text-danger";
+
+                return;
+
+            }
+
+            if (contrasena !== confirmar) {
+
+                mensaje.textContent =
+                    "Las contraseñas no coinciden.";
+
+                mensaje.className =
+                    "text-center fw-bold text-danger";
+
+                return;
+
+            }
+
+            const perfil = {
+
+                nombre: nombre,
+
+                usuario: usuario,
+
+                correo: correo,
+
+                telefono: telefono,
+
+                fechaNacimiento:
+                    document.getElementById(
+                        "fechaNacimiento"
+                    ).value,
+
+                genero:
+                    document.getElementById(
+                        "generoPerfil"
+                    ).value,
+
+                direccion: direccion
+
+            };
+
+            localStorage.setItem(
+                "perfilBrutal",
+                JSON.stringify(perfil)
+            );
+
+            mensaje.textContent =
+                "Perfil guardado correctamente.";
+
+            mensaje.className =
+                "text-center fw-bold text-success";
+
+        }
+
+        function cargarPerfil() {
+
+            const guardado =
+                localStorage.getItem(
+                    "perfilBrutal"
+                );
+
+            if (!guardado) {
+
+                return;
+
+            }
+
+            const perfil =
+                JSON.parse(guardado);
+
+            document.getElementById(
+                "nombrePerfil"
+            ).value =
+                perfil.nombre || "";
+
+            document.getElementById(
+                "usuarioPerfil"
+            ).value =
+                perfil.usuario || "";
+
+            document.getElementById(
+                "correoPerfil"
+            ).value =
+                perfil.correo || "";
+
+            document.getElementById(
+                "telefonoPerfil"
+            ).value =
+                perfil.telefono || "";
+
+            document.getElementById(
+                "fechaNacimiento"
+            ).value =
+                perfil.fechaNacimiento || "";
+
+            document.getElementById(
+                "generoPerfil"
+            ).value =
+                perfil.genero || "";
+
+            document.getElementById(
+                "direccionPerfil"
+            ).value =
+                perfil.direccion || "";
+
+        }
+
+        function cargarDatosPerfilPago() {
+
+            const guardado =
+                localStorage.getItem(
+                    "perfilBrutal"
+                );
+
+            if (!guardado) {
+
+                return;
+
+            }
+
+            const perfil =
+                JSON.parse(guardado);
+
+            document.getElementById(
+                "nombrePago"
+            ).value =
+                perfil.nombre || "";
+
+            document.getElementById(
+                "telefonoPago"
+            ).value =
+                perfil.telefono || "";
+
+            document.getElementById(
+                "direccionPago"
+            ).value =
+                perfil.direccion || "";
+
+        }
+
+        function cambiarFotoPerfil(evento) {
+
+            const archivo =
+                evento.target.files[0];
+
+            if (!archivo) {
+
+                return;
+
+            }
+
+            const lector =
+                new FileReader();
+
+            lector.onload =
+                function () {
+
+                    document.getElementById(
+                        "imagenPerfil"
+                    ).src =
+                        lector.result;
+
+                };
+
+            lector.readAsDataURL(archivo);
+
+        }
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                mostrarCarrito();
+
+                cargarPerfil();
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>
